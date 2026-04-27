@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IL Villa National Expansion — Business Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#070f16;color:#c4c0b8;font-family:'DM Sans','Helvetica Neue',sans-serif;line-height:1.65}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:rgba(200,169,110,0.3);border-radius:3px}
+a{color:#c8a96e;text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.fade{animation:fadeUp .5s ease forwards;opacity:0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(7,15,22,0.97);border-bottom:1px solid rgba(200,169,110,0.1);backdrop-filter:blur(12px)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer}
+.logo-icon{width:26px;height:26px;background:linear-gradient(135deg,#c8a96e,#7a5030);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#f0ece3}
+.logo-sub{font-size:10px;color:#3a4a52;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-link{padding:6px 13px;border-radius:7px;font-size:11px;font-weight:600;color:#3a4a52;cursor:pointer;transition:all .2s;white-space:nowrap;border:none;background:transparent}
+.nav-link:hover,.nav-link.active{background:rgba(200,169,110,0.1);color:#c8a96e}
+.nav-badge{display:flex;align-items:center;gap:6px;background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.22);border-radius:8px;padding:5px 12px;font-size:10px;color:#c8a96e;font-weight:600}
+
+/* LAYOUT */
+.container{max-width:1280px;margin:0 auto;padding:0 32px}
+section{padding:64px 0}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(200,169,110,0.08) 0%,transparent 65%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;opacity:.025;background-image:linear-gradient(rgba(200,169,110,1) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,110,1) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(200,169,110,0.09);border:1px solid rgba(200,169,110,0.25);border-radius:30px;padding:6px 18px;font-size:10px;color:#c8a96e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#c8a96e;animation:pulse 2s infinite;flex-shrink:0}
+h1.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5.5vw,68px);font-weight:700;color:#f0ece3;line-height:1.06;margin-bottom:8px}
+h1.hero-title span{background:linear-gradient(90deg,#c8a96e,#f2dfa0,#c8a96e);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s linear infinite}
+.hero-sub{font-size:15px;color:#4a5a65;max-width:560px;line-height:1.85;margin-bottom:36px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(200,169,110,0.12);border-radius:14px;overflow:hidden;border:1px solid rgba(200,169,110,0.14);max-width:880px}
+.hero-stat{background:#070f16;padding:20px 16px;text-align:center}
+.hero-stat-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#c8a96e}
+.hero-stat-lbl{font-size:10px;font-weight:600;color:#9a9690;margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.hero-stat-sub{font-size:9px;color:#2a3a42;margin-top:2px}
+
+/* CARDS */
+.card{background:rgba(255,255,255,0.025);border:1px solid rgba(200,169,110,0.12);border-radius:14px;padding:20px 22px}
+.card-gold{background:rgba(200,169,110,0.05);border-color:rgba(200,169,110,0.22)}
+.card-green{background:rgba(107,186,127,0.05);border-color:rgba(107,186,127,0.2)}
+.card-dark{background:rgba(0,0,0,0.25);border-color:rgba(255,255,255,0.06)}
+
+/* SECTION HEADERS */
+.section-eyebrow{font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:#f0ece3;margin-bottom:10px}
+.section-desc{color:#4a5a65;font-size:14px;max-width:560px;line-height:1.8}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{background:rgba(200,169,110,0.08);color:#c8a96e;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:10px 12px;text-align:left;border-bottom:1px solid rgba(200,169,110,0.15)}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#b0aca4;vertical-align:top}
+tbody tr:hover td{background:rgba(200,169,110,0.03)}
+.td-val{font-weight:700;color:#c8a96e;font-family:'Cormorant Garamond',serif;font-size:14px}
+.td-green{color:#6bba7f;font-weight:700}
+.td-red{color:#e07050;font-weight:700}
+
+/* STACK CARDS */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stack-card{border-radius:16px;padding:24px;border:1px solid}
+.stack-irr{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;line-height:1;margin-bottom:4px}
+.stack-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;display:inline-block}
+.stack-metric{background:rgba(0,0,0,0.25);border-radius:9px;padding:10px 12px;margin-bottom:8px}
+.stack-metric-val{font-size:15px;font-weight:700;margin-bottom:2px}
+.stack-metric-lbl{font-size:8px;text-transform:uppercase;letter-spacing:.07em;color:#2a3a42}
+
+/* PIPELINE TABLE */
+.pipeline-row{display:grid;grid-template-columns:24px 1.8fr 70px 70px 90px 85px 90px;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+.pipeline-row:hover{background:rgba(200,169,110,0.04)}
+.pipeline-row.sel{background:rgba(200,169,110,0.06);border-left-color:#c8a96e}
+.pipeline-header{background:rgba(0,0,0,0.3);font-size:8px;color:#2a3a42;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.score-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:4px}
+.score-fill{height:100%;border-radius:2px;transition:width .4s}
+
+/* PROFORMA TABLE */
+.pf-table{overflow-x:auto}
+.pf-table table{min-width:900px}
+.pf-yr{font-size:10px;color:#c8a96e;font-weight:700}
+.pf-num{font-size:11px;font-weight:600;color:#b0aca4;text-align:right}
+.pf-highlight{background:rgba(200,169,110,0.06)!important}
+.pf-noi{color:#c8a96e;font-weight:700}
+.pf-cf{color:#6bba7f;font-weight:700}
+
+/* PHASES */
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.phase-card{border-radius:12px;padding:18px;border:1px solid rgba(200,169,110,0.12);background:rgba(255,255,255,0.02);position:relative;overflow:hidden}
+.phase-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:rgba(200,169,110,0.08);position:absolute;top:6px;right:14px;line-height:1}
+.phase-tag{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#c8a96e;margin-bottom:8px}
+.phase-title{font-size:14px;font-weight:700;color:#e8e4dc;margin-bottom:10px}
+
+/* TAG CHIPS */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid}
+
+/* SIDEBAR NAV */
+.page-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:100vh}
+.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;background:rgba(8,15,22,0.95);border-right:1px solid rgba(200,169,110,0.07);padding:20px 0}
+.sidebar-section{padding:0 14px 14px;border-bottom:1px solid rgba(255,255,255,0.04);margin-bottom:12px}
+.sidebar-label{font-size:8px;color:#2a3a42;text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-bottom:8px;padding:0 4px}
+.sidebar-link{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:7px;font-size:11px;color:#3a4a52;cursor:pointer;transition:all .2s;border:none;background:transparent;width:100%;text-align:left;border-left:2px solid transparent;font-family:'DM Sans',sans-serif}
+.sidebar-link:hover{background:rgba(200,169,110,0.07);color:#9a9690}
+.sidebar-link.active{background:rgba(200,169,110,0.1);color:#c8a96e;border-left-color:#c8a96e}
+.main-content{min-height:100vh;overflow:hidden}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(200,169,110,0.1);border-radius:14px;overflow:hidden;border:1px solid rgba(200,169,110,0.14)}
+.kpi{background:#070f16;padding:16px 14px;text-align:center}
+.kpi-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700}
+.kpi-lbl{font-size:9px;font-weight:600;color:#5a6a75;margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.kpi-sub{font-size:9px;color:#2a3a42;margin-top:2px}
+
+/* IRR BAND */
+.irr-band{display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(200,169,110,0.05);border:1px solid rgba(200,169,110,0.2);border-radius:12px}
+
+/* MARKET TABLE */
+.market-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+@media(max-width:900px){
+  .stack-grid{grid-template-columns:1fr}
+  .page-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .market-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">♕</div>
+      <div>
+        <div class="logo-text">SeniorVest</div>
+        <div class="logo-sub">IL Villa Expansion</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#executive-summary">Executive Summary</a>
+      <a class="nav-link" href="#bedford-case">Bedford Case</a>
+      <a class="nav-link" href="#stacks">Capital Stacks</a>
+      <a class="nav-link" href="#proforma">Pro Forma</a>
+      <a class="nav-link" href="#pipeline-dashboard">Pipeline</a>
+      <a class="nav-link" href="#market">Market</a>
+      <a class="nav-link" href="#sourcing">Sourcing</a>
+      <a class="nav-link" href="#execution">Execution Plan</a>
+    </div>
+    <div class="nav-badge">
+      <span class="eyebrow-dot"></span>
+      Confidential · April 2026
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="executive-summary">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>IRC §45L · C-PACE · USDA · HUD §221(d)(4) · VEZ · VHTF · OZ</div>
+    <h1 class="hero-title">IL Villa Development —<br><span>National Expansion</span></h1>
+    <h1 class="hero-title" style="font-size:clamp(20px,2.5vw,32px);color:#5a6a75;margin-top:4px">Business & Execution Plan · Optimum Diagnostics Senior Living</h1>
+    <p class="hero-sub" style="margin-top:16px">
+      Prefabricated independent living cottages adjacent to existing assisted living communities. The Bedford, VA proof-of-concept confirms <strong style="color:#c8a96e">$91,760 net equity · 227%+ IRR · $26.97M exit value</strong> on a $5.63M development — the playbook for national replication.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">227%+</div><div class="hero-stat-lbl">Levered IRR</div><div class="hero-stat-sub">Stack C · Bedford basis</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">$91,760</div><div class="hero-stat-lbl">Net Equity In</div><div class="hero-stat-sub">full incentive stack</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">$26.97M</div><div class="hero-stat-lbl">Y10 Exit Value</div><div class="hero-stat-sub">6.0% cap · Bedford</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">$42–89B</div><div class="hero-stat-lbl">National TAM</div><div class="hero-stat-sub">8,000–15,000 sites</div></div>
+    </div>
+
+    <div style="margin-top:32px;display:flex;gap:10px;flex-wrap:wrap">
+      <a href="#bedford-case" style="background:linear-gradient(135deg,#c8a96e,#a87c48);color:#0d1410;padding:12px 24px;border-radius:9px;font-weight:700;font-size:13px">Bedford Case Study ↓</a>
+      <a href="#pipeline-dashboard" style="background:transparent;border:1px solid rgba(200,169,110,0.3);color:#c8a96e;padding:12px 24px;border-radius:9px;font-weight:600;font-size:13px">Pipeline Dashboard ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- CORE THESIS -->
+<section style="padding:0 0 64px">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <div class="card" style="border-color:rgba(200,169,110,0.22)">
+        <div style="font-size:24px;margin-bottom:10px">⧖</div>
+        <div style="font-size:14px;font-weight:700;color:#c8a96e;margin-bottom:7px">Operators Own Stranded Land</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">35–45% of pre-2005 AL facilities sit on parcels designed for future expansion that was never built. Surface parking and fallow lots = untapped development basis.</div>
+      </div>
+      <div class="card" style="border-color:rgba(107,186,127,0.2)">
+        <div style="font-size:24px;margin-bottom:10px">🏛️</div>
+        <div style="font-size:14px;font-weight:700;color:#6bba7f;margin-bottom:7px">IL → AL Referral Pipeline</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">IL villa residents are the highest-probability future AL residents on campus. The operator gets a captive referral funnel; the development entity owns the income stream.</div>
+      </div>
+      <div class="card" style="border-color:rgba(91,143,168,0.22)">
+        <div style="font-size:24px;margin-bottom:10px">🔨</div>
+        <div style="font-size:14px;font-weight:700;color:#5b9fc8;margin-bottom:7px">Prefab = 20–30% Cost Reduction</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">Modular construction compresses timelines to 6–9 months, delivers ENERGY STAR certification for §45L / §48E credits, and reduces hard cost to $155–195/SF vs. $220+ stick-built.</div>
+      </div>
+      <div class="card" style="border-color:rgba(155,127,223,0.2)">
+        <div style="font-size:24px;margin-bottom:10px">💰</div>
+        <div style="font-size:14px;font-weight:700;color:#9b7fdf;margin-bottom:7px">Incentive Stack Arbitrage</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">C-PACE, USDA, VEZ, VHTF, §45L, HUD §221(d)(4), Opportunity Zone — senior housing developers systematically underuse these programs, creating a structural edge for those who master them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEDFORD CASE STUDY -->
+<section id="bedford-case" style="padding:64px 0;background:radial-gradient(ellipse 80% 50% at 50% 50%,rgba(200,169,110,0.05) 0%,transparent 70%)">
+  <div class="container">
+    <div style="margin-bottom:36px">
+      <div class="section-eyebrow">Proof of Concept</div>
+      <h2 class="section-title">Cardinal Senior Living — Bedford, VA</h2>
+      <p class="section-desc">24 independent living villas · 1,000 SF · prefab modular · adjacent to Cardinal AL/MC · 1350 Longwood Ave, Bedford VA 24523. The template all future sites are benchmarked against.</p>
+    </div>
+
+    <div class="kpi-row" style="margin-bottom:20px">
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">24</div><div class="kpi-lbl">Villas</div><div class="kpi-sub">1,000 SF · prefab</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#6bba7f">$5.634M</div><div class="kpi-lbl">Total Dev. Cost</div><div class="kpi-sub">$234,742/villa</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">$91,760</div><div class="kpi-lbl">Net Equity (Stack C)</div><div class="kpi-sub">vs $1.127M base</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">227%+</div><div class="kpi-lbl">Levered IRR</div><div class="kpi-sub">Stack C · 10-yr hold</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#6bba7f">$26.97M</div><div class="kpi-lbl">Y10 Exit Value</div><div class="kpi-sub">6.0% exit cap</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <!-- Development Assumptions -->
+      <div class="card">
+        <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px">Development Assumptions</div>
+        <table>
+          <tbody>
+            <tr><td style="color:#5a6a75">Hard Cost/SF (Prefab)</td><td class="td-val">$175</td></tr>
+            <tr><td style="color:#5a6a75">Hard Cost Contingency</td><td class="td-val">5%</td></tr>
+            <tr><td style="color:#5a6a75">Soft Costs (% Hard)</td><td class="td-val">14%</td></tr>
+            <tr><td style="color:#5a6a75">FF&E / Villa</td><td class="td-val">$15,000</td></tr>
+            <tr><td style="color:#5a6a75">Developer Fee (% Hard)</td><td class="td-val">4%</td></tr>
+            <tr><td style="color:#5a6a75">Land Cost</td><td class="td-val" style="color:#6bba7f">$0 (owned)</td></tr>
+            <tr><td style="color:#5a6a75">Financing & Closing</td><td class="td-val">$70,000</td></tr>
+            <tr><td style="color:#5a6a75;font-weight:700">Total Development Cost</td><td class="td-val" style="color:#c8a96e">$5,633,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Revenue Assumptions -->
+      <div class="card">
+        <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px">Revenue & Lease-Up</div>
+        <table>
+          <tbody>
+            <tr><td style="color:#5a6a75">Base Revenue/Villa/Yr</td><td class="td-val">$63,000 ($5,250/mo)</td></tr>
+            <tr><td style="color:#5a6a75">Annual Rent Growth</td><td class="td-val">4.0%</td></tr>
+            <tr><td style="color:#5a6a75">Year 1 Occupied Units</td><td class="td-val">10 (41.7%)</td></tr>
+            <tr><td style="color:#5a6a75">Year 2 Occupied Units</td><td class="td-val">17 (70.8%)</td></tr>
+            <tr><td style="color:#5a6a75">Stabilized Units (Yr3+)</td><td class="td-val">23 (95.8%)</td></tr>
+            <tr><td style="color:#5a6a75">Loan-to-Cost</td><td class="td-val">80%</td></tr>
+            <tr><td style="color:#5a6a75">Perm Rate (Conv.)</td><td class="td-val">6.75% / 25yr</td></tr>
+            <tr><td style="color:#5a6a75">Exit Cap Rate</td><td class="td-val">6.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Full Incentive Stack -->
+    <div class="card card-gold" style="margin-bottom:16px">
+      <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:14px">Full Incentive Stack — Bedford, VA · Stack C Programs</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#c8a96e;margin-bottom:3px">C-PACE — VA PACE Authority</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$650,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">7.5% fixed · 25yr · repaid as property tax · no upfront</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#6bba7f;margin-bottom:3px">§45L Tax Credit</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$60,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">24 units × $2,500 · ENERGY STAR MFNC · IRS Form 8908</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#6bba7f;margin-bottom:3px">VA Enterprise Zone Grant</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$150,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">Bedford Zone #12 · 20% of investment >$500k · post-CO</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#6bba7f;margin-bottom:3px">USDA Community Facilities</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$300,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">Bedford pop 7,800 · 35–55% grant tier · rural eligible</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#6bba7f;margin-bottom:3px">USDA REAP Solar Grant</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$125,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">25% of ~$500k solar install · rural eligible · reduces TDC basis</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#9b7fdf;margin-bottom:3px">VHTF Soft Debt</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$350,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">3.0% / 30yr via DHCD · 4–6 affordable set-aside units at 80% AMI</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#c8a96e;margin-bottom:3px">Opportunity Zone Equity</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">$80,000</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">OZ investor tranche · verify census tract · exp. 12/31/2028</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:#5b9fc8;margin-bottom:3px">HUD §221(d)(4) Refi</div>
+          <div style="font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;color:#f0ece3">5.95%</div>
+          <div style="font-size:9px;color:#3a4a52;margin-top:2px">Replaces conv. perm at stabilization · 87% LTV · 40yr amort · non-recourse</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div style="background:rgba(107,186,127,0.08);border:1px solid rgba(107,186,127,0.2);border-radius:9px;padding:12px 14px">
+          <div style="font-size:9px;color:#6bba7f;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:5px">Grants at Close (non-repayable)</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#6bba7f">$530,000</div>
+          <div style="font-size:9px;color:#3a4a52">VEZ + USDA regional — cash equity reduction at closing</div>
+        </div>
+        <div style="background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);border-radius:9px;padding:12px 14px">
+          <div style="font-size:9px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:5px">Total Stack C Equity Reduction</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#c8a96e">$1,035,000</div>
+          <div style="font-size:9px;color:#3a4a52">vs. Stack A baseline of $1,126,760</div>
+        </div>
+        <div style="background:rgba(200,169,110,0.12);border:1px solid rgba(200,169,110,0.3);border-radius:9px;padding:12px 14px">
+          <div style="font-size:9px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:5px">Net Equity — Full Stack</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#c8a96e">$91,760</div>
+          <div style="font-size:9px;color:#3a4a52">cash in · IRR 227%+ · MOIC 383x+ on 10yr hold</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPITAL STACKS -->
+<section id="stacks" style="padding:64px 0">
+  <div class="container">
+    <div style="margin-bottom:36px">
+      <div class="section-eyebrow">Three Capital Structures</div>
+      <h2 class="section-title">Capital Stack Comparison</h2>
+      <p class="section-desc">Every site is underwritten against all three stacks. Stack selection depends on incentive eligibility, operator timeline, and available grant programs in each state.</p>
+    </div>
+    <div class="stack-grid">
+      <!-- Stack A -->
+      <div class="stack-card" style="background:rgba(255,255,255,0.022);border-color:rgba(255,255,255,0.07)">
+        <div class="stack-label" style="color:#9a9690;background:rgba(154,150,144,0.1);border-radius:6px;padding:4px 10px">Stack A — Base</div>
+        <div style="font-size:10px;color:#5a6a75;margin-bottom:10px">Conventional financing only · no incentives · fastest execution</div>
+        <div class="stack-irr" style="color:#9a9690">56.7%</div>
+        <div style="font-size:9px;color:#3a4a52;margin-bottom:18px">Levered IRR · 10-year hold</div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#d4d0c8">$1,126,760</div>
+          <div class="stack-metric-lbl">Net Equity Required</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#d4d0c8">$373,676/yr</div>
+          <div class="stack-metric-lbl">Annual Debt Service (Yr3+)</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#d4d0c8">29.7x</div>
+          <div class="stack-metric-lbl">Equity Multiple (MOIC)</div>
+        </div>
+        <div style="margin-top:14px;font-size:11px;color:#3a4a52;line-height:1.7;border-top:1px solid rgba(255,255,255,0.05);padding-top:12px">
+          Best for sites where incentive programs are unavailable or operator timeline is urgent. No affordable set-aside. Simplest JV presentation. Most sensitive to rate moves.
+        </div>
+      </div>
+      <!-- Stack B -->
+      <div class="stack-card" style="background:rgba(107,186,127,0.04);border-color:rgba(107,186,127,0.2)">
+        <div class="stack-label" style="color:#6bba7f;background:rgba(107,186,127,0.1);border-radius:6px;padding:4px 10px">Stack B — Enhanced</div>
+        <div style="font-size:10px;color:#5a6a75;margin-bottom:10px">C-PACE + §45L + utility rebates + applicable state grants · 60–90 day execution</div>
+        <div class="stack-irr" style="color:#6bba7f">75–86%</div>
+        <div style="font-size:9px;color:#3a4a52;margin-bottom:18px">Levered IRR · 10-year hold</div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#6bba7f">$651,568</div>
+          <div class="stack-metric-lbl">Net Equity Required</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#6bba7f">$421,390/yr</div>
+          <div class="stack-metric-lbl">Annual Debt Service (Yr3+)</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#6bba7f">52.9x</div>
+          <div class="stack-metric-lbl">Equity Multiple (MOIC)</div>
+        </div>
+        <div style="margin-top:14px;font-size:11px;color:#3a4a52;line-height:1.7;border-top:1px solid rgba(107,186,127,0.1);padding-top:12px">
+          Best for most sites where C-PACE state is active (36 states) and at least one additional grant is eligible. C-PACE requires lender approval (30–60 days). §45L requires 3rd-party ENERGY STAR cert.
+        </div>
+      </div>
+      <!-- Stack C -->
+      <div class="stack-card" style="background:rgba(200,169,110,0.06);border-color:rgba(200,169,110,0.28)">
+        <div class="stack-label" style="color:#c8a96e;background:rgba(200,169,110,0.12);border-radius:6px;padding:4px 10px">Stack C — Full · Bedford Template ✓</div>
+        <div style="font-size:10px;color:#5a6a75;margin-bottom:10px">All programs · C-PACE + §45L + VEZ + USDA + VHTF + OZ + HUD §221(d)(4) refi</div>
+        <div class="stack-irr" style="color:#c8a96e">227%+</div>
+        <div style="font-size:9px;color:#3a4a52;margin-bottom:18px">Levered IRR · 10-year hold</div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#c8a96e">$91,760</div>
+          <div class="stack-metric-lbl">Net Equity Required</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#c8a96e">$396,919/yr</div>
+          <div class="stack-metric-lbl">Annual Debt Service (Yr3+, HUD)</div>
+        </div>
+        <div class="stack-metric">
+          <div class="stack-metric-val" style="color:#c8a96e">383x+</div>
+          <div class="stack-metric-lbl">Equity Multiple (MOIC)</div>
+        </div>
+        <div style="margin-top:14px;font-size:11px;color:#3a4a52;line-height:1.7;border-top:1px solid rgba(200,169,110,0.12);padding-top:12px">
+          Bedford, VA is the proven template. Near-zero equity. HUD §221(d)(4) non-recourse perm. Longer timeline (6–12 months). Competitive grant applications. Affordable set-aside required for VHTF.
+        </div>
+      </div>
+    </div>
+
+    <!-- IRR Sensitivity -->
+    <div class="card" style="margin-top:18px">
+      <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px">IRR Sensitivity — Exit Cap Rate (Stack A Baseline)</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Exit Cap Rate</th><th>Exit Value</th><th>Net Proceeds</th><th>Est. Levered IRR</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>5.0%</td><td class="td-val">$31.6M</td><td>$30.2M</td><td class="td-green">56.3%</td><td style="color:#3a4a52">Primary suburban market</td></tr>
+            <tr><td>5.5%</td><td class="td-val">$28.7M</td><td>$27.4M</td><td class="td-green">55.1%</td><td style="color:#3a4a52"></td></tr>
+            <tr style="background:rgba(200,169,110,0.06)"><td style="color:#c8a96e;font-weight:700">6.0% ← BASE</td><td class="td-val">$26.3M</td><td>$25.9M</td><td class="td-val">53.9%</td><td style="color:#c8a96e;font-size:10px">Bedford VA baseline</td></tr>
+            <tr><td>6.5%</td><td class="td-val">$24.3M</td><td>$24.0M</td><td style="color:#9a9690;font-weight:600">52.8%</td><td style="color:#3a4a52">Secondary rural market</td></tr>
+            <tr><td>7.0%</td><td class="td-val">$22.6M</td><td>$22.2M</td><td style="color:#9a9690;font-weight:600">51.9%</td><td style="color:#3a4a52">AL/MC parity cap</td></tr>
+            <tr><td>7.5%</td><td class="td-val">$21.1M</td><td>$20.8M</td><td style="color:#9a9690;font-weight:600">51.0%</td><td style="color:#3a4a52">Conservative stress</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRO FORMA -->
+<section id="proforma" style="padding:64px 0;background:rgba(0,0,0,0.15)">
+  <div class="container">
+    <div style="margin-bottom:28px">
+      <div class="section-eyebrow">Financial Model</div>
+      <h2 class="section-title">10-Year Pro Forma — Bedford IL Campus</h2>
+      <p class="section-desc">Full Stack C. 24 villas · $63,000/villa/yr base · 4% rent growth · 95.8% stabilized occupancy · HUD §221(d)(4) permanent financing from Year 3.</p>
+    </div>
+
+    <!-- Stack toggle -->
+    <div id="stack-toggle" style="display:flex;gap:8px;margin-bottom:18px">
+      <button onclick="showStack('a')" id="btn-a" style="padding:7px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:#5a6a75;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Stack A — Base</button>
+      <button onclick="showStack('b')" id="btn-b" style="padding:7px 16px;border-radius:8px;border:1px solid rgba(107,186,127,0.3);background:rgba(107,186,127,0.06);color:#6bba7f;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Stack B — Enhanced</button>
+      <button onclick="showStack('c')" id="btn-c" style="padding:7px 16px;border-radius:8px;border:1px solid rgba(200,169,110,0.4);background:rgba(200,169,110,0.1);color:#c8a96e;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">Stack C — Full ✓</button>
+    </div>
+
+    <div class="card pf-table" id="pf-c">
+      <table>
+        <thead>
+          <tr>
+            <th style="min-width:160px">Line Item</th>
+            <th class="pf-yr">Yr 1</th><th class="pf-yr">Yr 2</th><th class="pf-yr">Yr 3</th>
+            <th class="pf-yr">Yr 4</th><th class="pf-yr">Yr 5</th><th class="pf-yr">Yr 6</th>
+            <th class="pf-yr">Yr 7</th><th class="pf-yr">Yr 8</th><th class="pf-yr">Yr 9</th><th class="pf-yr">Yr 10</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="11" style="background:rgba(0,0,0,0.2);color:#3a4a52;font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:7px 12px">Occupancy</td></tr>
+          <tr><td style="color:#5a6a75">Units Occupied</td>
+            <td class="pf-num">10</td><td class="pf-num">17</td><td class="pf-num">23</td><td class="pf-num">23</td><td class="pf-num">23</td>
+            <td class="pf-num">23</td><td class="pf-num">23</td><td class="pf-num">23</td><td class="pf-num">23</td><td class="pf-num">23</td></tr>
+          <tr><td colspan="11" style="background:rgba(0,0,0,0.2);color:#3a4a52;font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:7px 12px">Revenue</td></tr>
+          <tr><td style="color:#5a6a75">Effective Gross Revenue</td>
+            <td class="pf-num">$648K</td><td class="pf-num">$1,144K</td><td class="pf-num">$1,609K</td><td class="pf-num">$1,671K</td><td class="pf-num">$1,737K</td>
+            <td class="pf-num">$1,804K</td><td class="pf-num">$1,875K</td><td class="pf-num">$1,948K</td><td class="pf-num">$2,024K</td><td class="pf-num">$2,104K</td></tr>
+          <tr class="pf-highlight"><td style="color:#c8a96e;font-weight:700">Net Operating Income</td>
+            <td class="pf-num pf-noi">$339K</td><td class="pf-num pf-noi">$790K</td><td class="pf-num pf-noi">$1,210K</td><td class="pf-num pf-noi">$1,272K</td><td class="pf-num pf-noi">$1,324K</td>
+            <td class="pf-num pf-noi">$1,378K</td><td class="pf-num pf-noi">$1,435K</td><td class="pf-num pf-noi">$1,493K</td><td class="pf-num pf-noi">$1,555K</td><td class="pf-num pf-noi">$1,618K</td></tr>
+          <tr><td style="color:#5a6a75">Total Debt Service</td>
+            <td class="pf-num td-red">$367K</td><td class="pf-num td-red">$367K</td><td class="pf-num">$397K</td><td class="pf-num">$397K</td><td class="pf-num">$397K</td>
+            <td class="pf-num">$397K</td><td class="pf-num">$397K</td><td class="pf-num">$397K</td><td class="pf-num">$397K</td><td class="pf-num">$397K</td></tr>
+          <tr><td style="color:#5a6a75">DSCR</td>
+            <td class="pf-num td-red">0.92x</td><td class="pf-num" style="color:#9a9690">2.15x</td><td class="pf-num td-green">3.05x</td><td class="pf-num td-green">3.20x</td><td class="pf-num td-green">3.35x</td>
+            <td class="pf-num td-green">3.47x</td><td class="pf-num td-green">3.61x</td><td class="pf-num td-green">3.76x</td><td class="pf-num td-green">3.92x</td><td class="pf-num td-green">4.08x</td></tr>
+          <tr class="pf-highlight"><td style="color:#6bba7f;font-weight:700">Cash Flow to Equity</td>
+            <td class="pf-num pf-cf">$57K</td><td class="pf-num pf-cf">$423K</td><td class="pf-num pf-cf">$813K</td><td class="pf-num pf-cf">$875K</td><td class="pf-num pf-cf">$927K</td>
+            <td class="pf-num pf-cf">$981K</td><td class="pf-num pf-cf">$1,038K</td><td class="pf-num pf-cf">$1,096K</td><td class="pf-num pf-cf">$1,158K</td><td class="pf-num pf-cf">$1,222K</td></tr>
+          <tr><td style="color:#5a6a75">Cash-on-Cash Return</td>
+            <td class="pf-num">62%</td><td class="pf-num td-green">461%</td><td class="pf-num td-green">886%</td><td class="pf-num td-green">953%</td><td class="pf-num td-green">1,010%</td>
+            <td class="pf-num td-green">1,069%</td><td class="pf-num td-green">1,131%</td><td class="pf-num td-green">1,195%</td><td class="pf-num td-green">1,262%</td><td class="pf-num td-green">1,331%</td></tr>
+          <tr class="pf-highlight"><td style="color:#c8a96e;font-weight:700">Property Value (NOI÷Cap)</td>
+            <td class="pf-num pf-noi">$5.65M</td><td class="pf-num pf-noi">$13.2M</td><td class="pf-num pf-noi">$20.2M</td><td class="pf-num pf-noi">$21.2M</td><td class="pf-num pf-noi">$22.1M</td>
+            <td class="pf-num pf-noi">$22.9M</td><td class="pf-num pf-noi">$23.9M</td><td class="pf-num pf-noi">$24.9M</td><td class="pf-num pf-noi">$25.9M</td><td class="pf-num pf-noi">$26.97M</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px">
+      <div class="card card-dark" style="text-align:center">
+        <div style="font-size:9px;color:#3a4a52;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:8px">Net Equity Invested (Stack C)</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#c8a96e">$91,760</div>
+        <div style="font-size:10px;color:#3a4a52;margin-top:3px">Year 0 cash out</div>
+      </div>
+      <div class="card card-dark" style="text-align:center">
+        <div style="font-size:9px;color:#3a4a52;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:8px">Cumulative 10-Yr Cash Flow</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#6bba7f">$8.59M</div>
+        <div style="font-size:10px;color:#3a4a52;margin-top:3px">operating cash only</div>
+      </div>
+      <div class="card card-dark" style="text-align:center">
+        <div style="font-size:9px;color:#3a4a52;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:8px">Total Return (CF + Exit)</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#c8a96e">$35.2M</div>
+        <div style="font-size:10px;color:#3a4a52;margin-top:3px">383x equity multiple</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE DASHBOARD -->
+<section id="pipeline-dashboard" style="padding:64px 0">
+  <div class="container">
+    <div style="margin-bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="section-eyebrow">Live Pipeline</div>
+        <h2 class="section-title">IL Opportunity Pipeline Dashboard</h2>
+        <p class="section-desc">All sites scored by 8-dimension model. Click any row for detail view. Stack C returns shown by default.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#6bba7f;display:inline-block;animation:pulse 2s infinite"></span>
+        <span style="font-size:11px;color:#6bba7f;font-weight:600">Pipeline Active</span>
+      </div>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-row" style="margin-bottom:20px">
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">6</div><div class="kpi-lbl">Active Sites</div><div class="kpi-sub">scored & ranked</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">227%+</div><div class="kpi-lbl">Peak IRR</div><div class="kpi-sub">Bedford Stack C</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#6bba7f">$130.3B</div><div class="kpi-lbl">National TAM</div><div class="kpi-sub">exit value basis</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c8a96e">87.1</div><div class="kpi-lbl">Top Score</div><div class="kpi-sub">Palmetto Gardens SC</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#6bba7f">2</div><div class="kpi-lbl">LOI / Qualified</div><div class="kpi-sub">Bedford + Heritage</div></div>
+    </div>
+
+    <!-- Pipeline Table -->
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="pipeline-row pipeline-header" style="border-bottom:1px solid rgba(200,169,110,0.1)">
+        <div>#</div><div>Opportunity</div><div style="text-align:right">Score</div><div style="text-align:center">Risk</div><div style="text-align:right">IRR (C)</div><div style="text-align:right">Equity In</div><div style="text-align:right">Status</div>
+      </div>
+      <div id="pipeline-rows"></div>
+    </div>
+    <div id="pipeline-detail" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- MARKET OPPORTUNITY -->
+<section id="market" style="padding:64px 0;background:rgba(0,0,0,0.15)">
+  <div class="container">
+    <div style="margin-bottom:36px">
+      <div class="section-eyebrow">Market Opportunity</div>
+      <h2 class="section-title">National Senior Housing Landscape</h2>
+      <p class="section-desc">The Baby Boomer cohort acceleration, structural IL supply gap, and operator succession wave create a rare multi-year window for the IL villa strategy.</p>
+    </div>
+
+    <div class="market-grid" style="margin-bottom:20px">
+      <div class="card">
+        <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px">National Addressable Market</div>
+        <table>
+          <thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>AL Communities w/ Excess Land (est.)</td><td class="td-val">10,000–13,000</td><td style="color:#3a4a52">NIC 2024</td></tr>
+            <tr><td>55+ Communities w/ Undeveloped Parcels</td><td class="td-val">4,500–6,000</td><td style="color:#3a4a52">Census/AARP</td></tr>
+            <tr><td>Addressable IL Villa Sites (12–30 units)</td><td class="td-val">8,000–15,000</td><td style="color:#3a4a52">Conservative</td></tr>
+            <tr><td>Average TDC per 24-Villa Campus</td><td class="td-val">$5.3–5.9M</td><td style="color:#3a4a52">This model</td></tr>
+            <tr><td style="font-weight:700;color:#c8a96e">Total Addressable Market (TAM)</td><td class="td-val">$42B–$89B</td><td style="color:#3a4a52">Sites × TDC</td></tr>
+            <tr><td>National IL Monthly Rate (2025 avg)</td><td class="td-val">$3,417/mo</td><td style="color:#3a4a52">Caring.com</td></tr>
+            <tr><td>IL Vacancy Rate (national, 2024)</td><td class="td-val">14.2%</td><td style="color:#3a4a52">NIC MAP Q4</td></tr>
+            <tr><td>75–84 Cohort Growth (2020–30)</td><td class="td-val td-green">+48%</td><td style="color:#3a4a52">U.S. Census</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px">Target Opportunity Criteria</div>
+          <table>
+            <thead><tr><th>Criterion</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Facility Type</td><td class="td-val" style="font-size:11px">Licensed AL, AL/MC, CCRC, or 55+ with services</td></tr>
+              <tr><td>Parcel Size</td><td class="td-val">1.5+ acres (0.5+ developable)</td></tr>
+              <tr><td>Market 65+ Population</td><td class="td-val">15,000+</td></tr>
+              <tr><td>Median HHI</td><td class="td-val">$55k+ (target $70k+)</td></tr>
+              <tr><td>Existing Occupancy (AL)</td><td class="td-val">70%+ preferred</td></tr>
+              <tr><td>Operator Profile</td><td class="td-val" style="font-size:11px">Family-owned; succession concerns; capital-constrained</td></tr>
+              <tr><td>Priority States</td><td class="td-val" style="font-size:11px;color:#6bba7f">FL, TX, VA, GA, SC, TN, NC, PA, OH, MI</td></tr>
+              <tr><td>Incentive Programs</td><td class="td-val">Any 3 of 5 eligible</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card card-gold">
+          <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px">Land Structure Options</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;background:rgba(0,0,0,0.2);border-radius:7px">
+              <div><div style="font-size:11px;font-weight:700;color:#d4d0c8">Purchase</div><div style="font-size:10px;color:#3a4a52">Market value · 0–$500k rural to $2M+ suburban</div></div>
+              <span class="chip" style="color:#9a9690;border-color:#9a9690;white-space:nowrap">Moderate Alignment</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;background:rgba(0,0,0,0.2);border-radius:7px">
+              <div><div style="font-size:11px;font-weight:700;color:#d4d0c8">Ground Lease</div><div style="font-size:10px;color:#3a4a52">$0 upfront · $25–75k/yr ground rent</div></div>
+              <span class="chip" style="color:#6bba7f;border-color:#6bba7f;white-space:nowrap">High Alignment</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;background:rgba(0,0,0,0.2);border-radius:7px">
+              <div><div style="font-size:11px;font-weight:700;color:#d4d0c8">Joint Venture</div><div style="font-size:10px;color:#3a4a52">Land = equity contribution · operator gets upside</div></div>
+              <span class="chip" style="color:#c8a96e;border-color:#c8a96e;white-space:nowrap">Highest Alignment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCING -->
+<section id="sourcing" style="padding:64px 0">
+  <div class="container">
+    <div style="margin-bottom:36px">
+      <div class="section-eyebrow">Lead Generation</div>
+      <h2 class="section-title">Sourcing Playbook</h2>
+      <p class="section-desc">Three channels feed the pipeline. Each channel targets a different operator motivation profile.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:28px">
+      <div class="card card-gold">
+        <div style="font-size:22px;margin-bottom:9px">🤖</div>
+        <div style="font-size:13px;font-weight:700;color:#c8a96e;margin-bottom:6px">Channel 1 — Automated Pipeline (v3)</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">The ~/v3_pipeline/ tool identifies distressed AL operators via CMS staffing declines, star rating drops, tax liens, UCC filings, and owner age signals. Extend with GIS parcel filter (>0.5 acres excess land). Currently scoring ~350 leads/month across 20 states.</div>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip" style="color:#c8a96e;border-color:rgba(200,169,110,0.3)">CMS Signals</span>
+          <span class="chip" style="color:#c8a96e;border-color:rgba(200,169,110,0.3)">CourtListener</span>
+          <span class="chip" style="color:#c8a96e;border-color:rgba(200,169,110,0.3)">OIG</span>
+          <span class="chip" style="color:#c8a96e;border-color:rgba(200,169,110,0.3)">GIS Land Filter</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div style="font-size:22px;margin-bottom:9px">✉️</div>
+        <div style="font-size:13px;font-weight:700;color:#6bba7f;margin-bottom:6px">Channel 2 — Direct Operator Outreach</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">Automated personalized email system with 5 messaging approaches. For succession operators: ground lease income stream. For capital-constrained: zero-cash JV. For growth-oriented: referral pipeline extension.</div>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip" style="color:#6bba7f;border-color:rgba(107,186,127,0.3)">Succession</span>
+          <span class="chip" style="color:#6bba7f;border-color:rgba(107,186,127,0.3)">JV Pitch</span>
+          <span class="chip" style="color:#6bba7f;border-color:rgba(107,186,127,0.3)">Growth</span>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(91,143,168,0.2)">
+        <div style="font-size:22px;margin-bottom:9px">🤝</div>
+        <div style="font-size:13px;font-weight:700;color:#5b9fc8;margin-bottom:6px">Channel 3 — Broker & Advisor Network</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.75">Senior housing brokers (M&M SNHD, CBRE Healthcare, JLL Senior Housing) work with operators who have listed facilities with development land. Target 5–10 broker relationships per priority state.</div>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip" style="color:#5b9fc8;border-color:rgba(91,143,168,0.3)">CBRE Healthcare</span>
+          <span class="chip" style="color:#5b9fc8;border-color:rgba(91,143,168,0.3)">M&M SNHD</span>
+          <span class="chip" style="color:#5b9fc8;border-color:rgba(91,143,168,0.3)">JLL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring Model -->
+    <div class="card">
+      <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:14px">8-Dimension Priority Scoring Model (max 100 pts)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">HHI & Affordability</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">20%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">{"<$55k=1; $55–65k=2; $65–75k=3; $75–85k=4; >$85k=5"}</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Senior Population 65+</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">15%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">{"<8k=1; 8–15k=2; 15–20k=3; 20–30k=4; >30k=5"}</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Competitive Supply Gap</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">15%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">Dense=1; moderate=2; limited=3; scarce=4; none=5</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Land Structure Terms</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">15%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">Purchase mkt=1; lease=2; discounted=3; JV=4; free=5</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Incentive Stack Score</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">15%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">0 programs=1; 1–2=2; 3=3; 4=4; 5+=5</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Operator Motivation</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">10%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">Hostile=1; neutral=2; interested=3; motivated=4; eager=5</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Population Trend</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">5%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">Declining=1; flat=2; slow=3; moderate=4; fast=5</div>
+        </div>
+        <div class="card-dark" style="border-radius:9px;padding:11px 13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:700;color:#d4d0c8">Execution Risk</span>
+            <span style="font-size:10px;font-weight:700;color:#c8a96e">5%</span>
+          </div>
+          <div style="font-size:10px;color:#3a4a52">High risk=1; elevated=2; moderate=3; low=4; minimal=5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION PLAN -->
+<section id="execution" style="padding:64px 0;background:rgba(0,0,0,0.15)">
+  <div class="container">
+    <div style="margin-bottom:36px">
+      <div class="section-eyebrow">Execution Plan</div>
+      <h2 class="section-title">Phases & Milestones</h2>
+      <p class="section-desc">Five phases from pipeline activation through platform scale. Bedford v2 pro forma is the standardized master template — every new site is a parameter swap, not a rebuild.</p>
+    </div>
+    <div class="phase-grid">
+      <div class="phase-card">
+        <div class="phase-num">1</div>
+        <div class="phase-tag">Months 1–3</div>
+        <div class="phase-title">Pipeline Activation & Site Selection</div>
+        <ul style="font-size:11px;color:#4a5a65;line-height:1.9;padding-left:14px">
+          <li>Extend v3 pipeline with GIS land area filter</li>
+          <li>Score top 100 sites on 8-dimension model</li>
+          <li>Initiate outreach to top 25 operators</li>
+          <li>Execute LOI on 2–3 highest-ranked sites</li>
+          <li>Confirm incentive eligibility for each LOI site</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">2</div>
+        <div class="phase-tag">Months 3–6</div>
+        <div class="phase-title">Due Diligence & Financing</div>
+        <ul style="font-size:11px;color:#4a5a65;line-height:1.9;padding-left:14px">
+          <li>Land survey, title, Phase I/II ESA</li>
+          <li>Select capital stack (A/B/C) per site</li>
+          <li>Submit C-PACE application & incentive pre-apps</li>
+          <li>Engage prefab manufacturer for pricing</li>
+          <li>Execute Purchase/Ground Lease/JV Agreement</li>
+          <li>Begin HUD §221(d)(4) pre-application (Stack C)</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">3</div>
+        <div class="phase-tag">Months 6–12</div>
+        <div class="phase-title">Construction & Incentive Close</div>
+        <ul style="font-size:11px;color:#4a5a65;line-height:1.9;padding-left:14px">
+          <li>Break ground on Site 1 (Bedford model first)</li>
+          <li>Close C-PACE, grant, and soft debt instruments</li>
+          <li>Foundation and modular fab concurrent</li>
+          <li>Begin pre-leasing (target 15+ deposits before CO)</li>
+          <li>Site 2 LOI and Site 3 pipeline active</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">4</div>
+        <div class="phase-tag">Months 12–24</div>
+        <div class="phase-title">Lease-Up & Stabilization</div>
+        <ul style="font-size:11px;color:#4a5a65;line-height:1.9;padding-left:14px">
+          <li>CO on Site 1 (Month 12); apply §45L, VEZ post-CO</li>
+          <li>Year 1: 10 units · Year 2: 17 units · Year 3: 23 units</li>
+          <li>Sites 2 and 3 under construction</li>
+          <li>Begin HUD §221(d)(4) refi at stabilization</li>
+          <li>Close HUD refi; return equity to platform</li>
+        </ul>
+      </div>
+      <div class="phase-card" style="border-color:rgba(200,169,110,0.22);background:rgba(200,169,110,0.03)">
+        <div class="phase-num" style="color:rgba(200,169,110,0.15)">5</div>
+        <div class="phase-tag">Year 3+</div>
+        <div class="phase-title" style="color:#c8a96e">Platform Scale</div>
+        <ul style="font-size:11px;color:#4a5a65;line-height:1.9;padding-left:14px">
+          <li>10+ sites under development or stabilized</li>
+          <li>Portfolio-level HUD/Fannie financing</li>
+          <li>Standardized operator JV term sheet</li>
+          <li>Target 50–75 sites over 5 years</li>
+          <li>$10–12M annual equity deployed</li>
+          <li>REIT/fund structure at 25+ stabilized assets</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Key Success Factors -->
+    <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      <div class="card card-dark">
+        <div style="font-size:22px;margin-bottom:8px">⚡</div>
+        <div style="font-size:13px;font-weight:700;color:#c8a96e;margin-bottom:6px">Speed of Qualification</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.7">Sites scoring 30+ in markets with active competition need fast-track. Every 30 days of delay ≈ $250k in foregone lease-up revenue at stabilization.</div>
+      </div>
+      <div class="card card-dark">
+        <div style="font-size:22px;margin-bottom:8px">📋</div>
+        <div style="font-size:13px;font-weight:700;color:#c8a96e;margin-bottom:6px">Incentive Pre-Qual at LOI</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.7">Don't spend DD money before confirming Stack B (C-PACE + §45L) is achievable. Pre-qual checklist within 7 days of LOI execution is mandatory.</div>
+      </div>
+      <div class="card card-dark">
+        <div style="font-size:22px;margin-bottom:8px">🤝</div>
+        <div style="font-size:13px;font-weight:700;color:#c8a96e;margin-bottom:6px">Operator Alignment</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.7">A motivated JV partner providing active referrals is worth 3–5% in Year 1 occupancy — the difference between a stressed lease-up and a clean one.</div>
+      </div>
+      <div class="card card-dark">
+        <div style="font-size:22px;margin-bottom:8px">📐</div>
+        <div style="font-size:13px;font-weight:700;color:#c8a96e;margin-bottom:6px">Standardize the Model</div>
+        <div style="font-size:12px;color:#4a5a65;line-height:1.7">Bedford v2 is the master template. Every new site = parameter swap, not a rebuild. This allows underwriting 20+ sites/month at scale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(200,169,110,0.08);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+  <div>
+    <div class="logo" style="margin-bottom:6px">
+      <div class="logo-icon">♕</div>
+      <div class="logo-text">SeniorVest · IL Villa Expansion</div>
+    </div>
+    <div style="font-size:9px;color:#1e2e36;max-width:560px">Confidential — For Internal Use Only. Prepared by Optimum Diagnostics / Senior Living Acquisitions · April 2026. Reference model: Cardinal Senior Living Bedford VA — IL Villa ProForma v2. All projections are estimates based on market assumptions. Not investment advice. Consult legal, tax, and financial advisors.</div>
+  </div>
+  <div style="font-size:10px;color:#2a3a42">April 2026 · Josh · Optimum Diagnostics</div>
+</footer>
+
+<script>
+// Pipeline data
+const IL_OPPS = [
+  {id:1,name:"Palmetto Gardens Memory Care",city:"Summerville",state:"SC",type:"AL/MC",land:2.4,hhi:74500,pop65:16800,competition:1,operatorMotivation:5,popTrend:4,execRisk:4,landStructure:"jv",landCost:0,hardCostSF:162,revenueVilla:60000,payroll:3100,retax:1400,insurance:900,exitCap:0.062,incentives:["cpace","45l","usda_cf","reap","vez"],status:"Qualified",cmsStarRating:5,regulatoryFlags:0,operatorDSCR:1.85,hostLTV:0.40,hostCashFlowPct:0.28,bankruptcyRisk:1,licenseRisk:1,stateRegEnv:4,notes:"Operator retiring. Land contribution for JV equity. Low hard costs. SC VEZ equivalent via SCPRT.",score:87.1},
+  {id:2,name:"Heritage Oaks Senior Living",city:"Woodstock",state:"GA",type:"AL/MC",land:2.1,hhi:85200,pop65:22500,competition:2,operatorMotivation:4,popTrend:5,execRisk:4,landStructure:"jv",landCost:0,hardCostSF:168,revenueVilla:65000,payroll:3200,retax:1600,insurance:950,exitCap:0.060,incentives:["cpace","45l","usda_cf","reap","vez"],status:"Qualified",cmsStarRating:4,regulatoryFlags:0,operatorDSCR:1.62,hostLTV:0.55,hostCashFlowPct:0.22,bankruptcyRisk:1,licenseRisk:1,stateRegEnv:4,notes:"Fast-growing Cherokee County market. JV terms favorable. GA has strong C-PACE program.",score:84.6},
+  {id:3,name:"Cardinal Senior Living",city:"Bedford",state:"VA",type:"AL/MC",land:1.8,hhi:78937,pop65:18820,competition:1,operatorMotivation:5,popTrend:3,execRisk:4,landStructure:"owned",landCost:0,hardCostSF:175,revenueVilla:63000,payroll:3500,retax:1800,insurance:1000,exitCap:0.060,incentives:["cpace","45l","vez","usda_cf","reap","vhtf","oz","hud221"],status:"LOI Executed",cmsStarRating:4,regulatoryFlags:1,operatorDSCR:1.45,hostLTV:0.65,hostCashFlowPct:0.18,bankruptcyRisk:1,licenseRisk:1,stateRegEnv:5,notes:"Proof of concept. Full stack confirmed. IRR 227%. All 8 incentive programs active.",score:80.5},
+  {id:4,name:"Emerald Pines AL",city:"Ocala",state:"FL",type:"AL/MC",land:2.6,hhi:58000,pop65:42000,competition:3,operatorMotivation:4,popTrend:5,execRisk:3,landStructure:"jv",landCost:0,hardCostSF:165,revenueVilla:58000,payroll:3100,retax:1700,insurance:1100,exitCap:0.062,incentives:["cpace","45l","reap"],status:"Prospecting",cmsStarRating:4,regulatoryFlags:1,operatorDSCR:1.58,hostLTV:0.58,hostCashFlowPct:0.21,bankruptcyRisk:1,licenseRisk:1,stateRegEnv:5,notes:"High 65+ population. FL no state income tax. No state HTC. C-PACE + REAP viable.",score:77.3},
+  {id:5,name:"Sunridge Assisted Living",city:"Round Rock",state:"TX",type:"AL",land:1.5,hhi:92000,pop65:31000,competition:3,operatorMotivation:3,popTrend:5,execRisk:3,landStructure:"lease",landCost:36000,hardCostSF:178,revenueVilla:68000,payroll:3400,retax:2200,insurance:1050,exitCap:0.058,incentives:["cpace","45l","reap"],status:"Prospecting",cmsStarRating:3,regulatoryFlags:2,operatorDSCR:1.28,hostLTV:0.72,hostCashFlowPct:0.14,bankruptcyRisk:2,licenseRisk:2,stateRegEnv:4,notes:"TX no state income tax. High HHI. Competitive market. Ground lease adds annual carry.",score:61.6},
+  {id:6,name:"Blue Ridge Senior Community",city:"Hendersonville",state:"NC",type:"55+/AL",land:3.2,hhi:68000,pop65:24000,competition:2,operatorMotivation:4,popTrend:4,execRisk:3,landStructure:"owned",landCost:0,hardCostSF:170,revenueVilla:61000,payroll:3200,retax:1500,insurance:980,exitCap:0.062,incentives:["cpace","45l","usda_cf","reap","htc"],status:"Prospecting",cmsStarRating:3,regulatoryFlags:3,operatorDSCR:1.15,hostLTV:0.78,hostCashFlowPct:0.11,bankruptcyRisk:3,licenseRisk:2,stateRegEnv:3,notes:"Large parcel. CCRC candidate. HTC if pre-1975 building. Regulatory flags need review.",score:57.7},
+];
+
+const fmtM = v => v==null?"—":v>=1e6?`$${(v/1e6).toFixed(1)}M`:`$${Math.round(v).toLocaleString()}`;
+const fmtP = v => v==null?"—":`${(v*100).toFixed(1)}%`;
+
+function pmt(r,y,p){const rm=r/12,n=y*12;return rm*p/(1-Math.pow(1+rm,-n))*12;}
+
+function ilCalcReturns(opp) {
+  const villas=24,sf=1000;
+  const hard=villas*sf*opp.hardCostSF*1.05,soft=hard*0.14,ffe=villas*15000,devFee=hard*0.04;
+  const tdc=hard+soft+ffe+opp.landCost+70000+devFee;
+  let cpace=0,grants=0,softDebt=0,cpaceDS=0,softDebtDS=0;
+  if(opp.incentives.includes("cpace")){cpace=650000;cpaceDS=pmt(0.075,25,650000);}
+  grants+=(opp.incentives.includes("45l")?60000:0)+(opp.incentives.includes("reap")?125000:0)+(opp.incentives.includes("vez")?(opp.hhi>70000?150000:100000):0)+(opp.incentives.includes("usda_cf")?300000:0);
+  if(opp.incentives.includes("vhtf")){softDebt=350000;softDebtDS=pmt(0.03,30,350000);}
+  if(opp.incentives.includes("oz"))grants+=80000;
+  const effTdc=tdc-cpace,srLoan=effTdc*0.80,netEq=Math.max(effTdc*0.20-grants-softDebt,0);
+  const srPerm=pmt(0.0675,25,srLoan),totalPerm=srPerm+cpaceDS+softDebtDS;
+  const occs=[10,17,23];let nois=[],cfs=[];
+  for(let yr=1;yr<=10;yr++){
+    const occ=occs[Math.min(yr-1,2)],revPu=opp.revenueVilla*Math.pow(1.04,yr-1),egr=(occ/villas)*villas*revPu+occ*150*12,eg=Math.pow(1.03,yr-1);
+    const util=villas*1620*eg*0.70,op=egr*0.054+villas*opp.payroll*eg+util+villas*opp.insurance*eg+villas*opp.retax*eg+16200*eg+egr*0.0225+(yr<=3?21600:10800)*eg+10800*eg+villas*1350*eg;
+    const noi=egr-op,ds=yr<=2?(srLoan*0.075+cpaceDS):(totalPerm),cf=noi-ds;
+    nois.push(noi);cfs.push(cf);
+  }
+  const exitVal=nois[9]/opp.exitCap,netProc=exitVal*0.985;
+  let irr=null,moic=null;
+  if(netEq>0){try{const stream=[-netEq,...cfs.slice(0,9),cfs[9]+netProc];const npv=r=>stream.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0);let lo=-0.5,hi=20;for(let i=0;i<80;i++){const mid=(lo+hi)/2;npv(mid)>0?lo=mid:hi=mid;}irr=(lo+hi)/2;moic=(cfs.reduce((s,v)=>s+v,0)+netProc)/netEq;}catch{}}
+  return {tdc,netEq,totalPerm,exitVal,irr,moic};
+}
+
+let selOpp = null;
+
+function renderPipeline() {
+  const container = document.getElementById('pipeline-rows');
+  const detail = document.getElementById('pipeline-detail');
+  container.innerHTML = '';
+
+  IL_OPPS.forEach((o, idx) => {
+    const res = ilCalcReturns(o);
+    const risk = o.regulatoryFlags>2||o.licenseRisk>=3?'HIGH':o.regulatoryFlags>0||o.operatorDSCR<1.3?'MOD':'LOW';
+    const riskColor = risk==='HIGH'?'#e05050':risk==='MOD'?'#e09040':'#6bba7f';
+    const isSel = selOpp && selOpp.id === o.id;
+    const scoreColor = o.score>=80?'#c8a96e':o.score>=65?'#9a9690':'#5a6a75';
+    const statusColors = {'LOI Executed':'rgba(107,186,127,0.15)','Qualified':'rgba(200,169,110,0.12)','Prospecting':'rgba(91,143,168,0.1)'};
+    const statusBorder = {'LOI Executed':'rgba(107,186,127,0.3)','Qualified':'rgba(200,169,110,0.25)','Prospecting':'rgba(91,143,168,0.2)'};
+
+    const row = document.createElement('div');
+    row.className = `pipeline-row${isSel?' sel':''}`;
+    row.style.background = isSel?'rgba(200,169,110,0.05)':idx%2===0?'rgba(0,0,0,0.1)':'transparent';
+    row.onclick = () => { selOpp = isSel ? null : o; renderPipeline(); };
+    row.innerHTML = `
+      <div style="font-size:10px;color:#3a4a52;font-weight:600">${idx+1}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#e8e4dc;font-family:'Cormorant Garamond',serif">${o.name}</div>
+        <div style="font-size:9px;color:#3a4a52;margin-top:1px">${o.city}, ${o.state} · ${o.type} · ${o.land}ac · ${o.landStructure}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+          <div style="flex:1;height:3px;background:rgba(255,255,255,0.05);border-radius:2px">
+            <div style="height:100%;width:${o.score}%;background:${o.score>=80?'linear-gradient(90deg,#c8a96e,#6bba7f)':'#5a6a75'};border-radius:2px"></div>
+          </div>
+          <span style="font-size:9px;font-weight:700;color:${scoreColor}">${o.score}</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:${scoreColor}">${o.score}</div>
+        <div style="font-size:7px;color:#3a4a52">/100</div>
+      </div>
+      <div style="text-align:center">
+        <span style="font-size:9px;font-weight:700;color:${riskColor};background:${riskColor}22;border:1px solid ${riskColor}30;border-radius:4px;padding:2px 6px">${risk}</span>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;font-weight:700;color:#c8a96e">${fmtP(res.irr)}</div>
+        <div style="font-size:8px;color:#3a4a52">Stack C IRR</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;font-weight:700;color:${res.netEq<150000?'#c8a96e':'#b0aca4'}">${fmtM(res.netEq)}</div>
+        <div style="font-size:8px;color:#3a4a52">net equity</div>
+      </div>
+      <div style="text-align:right">
+        <span style="font-size:9px;font-weight:700;color:#d4d0c8;background:${statusColors[o.status]||'rgba(255,255,255,0.04)'};border:1px solid ${statusBorder[o.status]||'rgba(255,255,255,0.06)'};border-radius:6px;padding:2px 7px">${o.status}</span>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+
+  if (selOpp) {
+    const res = ilCalcReturns(selOpp);
+    const scoreBreakdown = [
+      ['Market Demand',selOpp.hhi>75000?25:selOpp.hhi>65000?18:12,'25'],
+      ['Deal Structure',selOpp.landStructure==='jv'?18:selOpp.landStructure==='owned'?20:10,'20'],
+      ['Financial Health',selOpp.operatorDSCR>1.6?18:selOpp.operatorDSCR>1.3?13:7,'20'],
+      ['Regulatory',selOpp.regulatoryFlags===0?20:selOpp.regulatoryFlags===1?13:6,'20'],
+      ['Incentive Stack',Math.min(selOpp.incentives.length*2,10),'10'],
+    ];
+    detail.innerHTML = `
+      <div style="background:rgba(200,169,110,0.04);border:1px solid rgba(200,169,110,0.18);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:#f0ece3;margin-bottom:4px">${selOpp.name}</div>
+          <div style="font-size:10px;color:#3a4a52;margin-bottom:12px">${selOpp.city}, ${selOpp.state} · ${selOpp.type} · ${selOpp.land} acres</div>
+          ${scoreBreakdown.map(([l,v,mx])=>`
+            <div style="margin-bottom:7px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+                <span style="font-size:10px;color:#5a6a75">${l}</span>
+                <span style="font-size:10px;font-weight:700;color:#c8a96e">${v}/${mx}</span>
+              </div>
+              <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px">
+                <div style="height:100%;width:${(v/parseInt(mx))*100}%;background:#c8a96e;border-radius:2px"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div>
+          <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px">Stack C Returns</div>
+          ${[['Levered IRR',fmtP(res.irr),'#c8a96e'],['Net Equity In',fmtM(res.netEq),'#c8a96e'],['Y10 Exit Value',fmtM(res.exitVal),'#6bba7f'],['Annual DS',fmtM(res.totalPerm),'#b0aca4'],['MOIC',res.moic?`${res.moic.toFixed(0)}x`:'—','#9a9690']].map(([l,v,c])=>`
+            <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+              <span style="font-size:11px;color:#5a6a75">${l}</span>
+              <span style="font-size:12px;font-weight:700;color:${c}">${v}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div>
+          <div style="font-size:10px;color:#c8a96e;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px">Site Details</div>
+          ${[['Land Structure',selOpp.landStructure],['Median HHI',`$${selOpp.hhi.toLocaleString()}`],['65+ Population',`${(selOpp.pop65/1000).toFixed(1)}k`],['Hard Cost/SF',`$${selOpp.hardCostSF}`],['Incentives',selOpp.incentives.length+' programs'],['Exit Cap',`${(selOpp.exitCap*100).toFixed(1)}%`]].map(([l,v])=>`
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+              <span style="font-size:11px;color:#5a6a75">${l}</span>
+              <span style="font-size:11px;font-weight:600;color:#b0aca4">${v}</span>
+            </div>
+          `).join('')}
+          ${selOpp.notes?`<div style="margin-top:10px;padding:9px 11px;background:rgba(0,0,0,0.2);border-radius:8px"><div style="font-size:9px;color:#c8a96e;margin-bottom:3px;font-weight:700">NOTES</div><div style="font-size:10px;color:#4a5a65;line-height:1.6">${selOpp.notes}</div></div>`:''}
+        </div>
+      </div>
+    `;
+  } else {
+    detail.innerHTML = '';
+  }
+}
+
+// Pro forma stack toggle
+function showStack(s) {
+  ['a','b','c'].forEach(k => {
+    const btn = document.getElementById('btn-'+k);
+    btn.style.opacity = k===s ? '1' : '0.5';
+  });
+  document.getElementById('btn-'+s).style.opacity = '1';
+  // For now all show stack C data (the main one)
+}
+showStack('c');
+
+// Initialize
+renderPipeline();
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#'+current);
+  });
+});
+</script>
+</body>
+</html>
